@@ -1,0 +1,33 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'Design write-ups and working prototypes.' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen bg-zinc-950 font-sans text-zinc-200 antialiased">
+    <div class="mx-auto max-w-3xl px-5 py-10 md:py-16">
+      <nav class="mb-12 flex items-baseline justify-between text-sm">
+        <a href="/" class="font-semibold tracking-tight text-zinc-100 hover:text-white">Michael McCaffery</a>
+        <a href="/#writing" class="text-zinc-400 hover:text-zinc-100">Writing</a>
+      </nav>
+      <slot />
+      <footer class="mt-20 border-t border-zinc-800 pt-6 text-xs text-zinc-500">
+        Built in public — prototypes embedded live, dead ends left in.
+      </footer>
+    </div>
+  </body>
+</html>

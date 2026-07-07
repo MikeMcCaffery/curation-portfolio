@@ -1,0 +1,60 @@
+---
+title: The gate is the design
+description: Notes on designing a human back into a system built to run without one.
+pubDate: 2026-07-06
+---
+
+import ConsoleReview from '../../components/console/ConsoleReview';
+
+*Notes on designing a human back into a system built to run without one.*
+
+I'm building a small automated thing: a curated lofi/jazz channel where a set of AI agents find tracks, sequence them into a playlist, write the metadata, and render the video. It's the kind of project where the obvious goal is to remove yourself from the loop entirely — press a button on Monday, a finished upload appears on Friday.
+
+I designed against that. Here's why, and what I built instead.
+
+## The real problem wasn't automation
+
+The category I'm entering is being hollowed out by exactly the automation I could build. Platforms are demonetizing mass-produced, templated content; audiences have learned to smell it from the thumbnail. So "fully automatic" isn't a neutral engineering choice here — it's the failure mode. The one thing that makes this channel worth anyone's attention is the one thing an agent can't supply on its own: a point of view about what belongs.
+
+That reframes the design problem. It isn't *how do I automate curation*. It's *where does human judgment stay load-bearing, and how do I build an interface around that single moment so it's fast enough to actually do every week?*
+
+And that question — how a person stays meaningfully in control of a system that does the work — isn't a music problem. It's the problem every team putting AI agents into real software is now facing. I just happen to be answering it somewhere the stakes are low.
+
+## Exception-first, not review-everything
+
+The rudimentary human-in-the-loop design is a checkbox at the end: *here's the finished playlist, approve?* That's window-dressing and doesn't empower the user. Nobody re-listens to twelve tracks every week. They click approve, and the "human oversight" becomes a fiction that everyone quietly agrees to.
+
+The opposite — the human reviews nothing — is the slop machine.
+
+So the gate surfaces only what breaks a rule, and it shows the reason. Eleven tracks cleared the tempo, warmth, and mood constraints; one came in at 88 BPM against a 70–85 ceiling; one owes a Creative Commons credit. The reviewer looks at two things, not twelve, and each one arrives with its justification attached. Oversight becomes a thirty-second act of judgment instead of an hour of dutiful re-listening — which is the only version of oversight that survives contact with a weekly cadence.
+
+<div class="not-prose my-10 lg:-mx-20">
+  <ConsoleReview client:visible />
+  <p class="mt-3 text-center text-xs text-zinc-500 italic">
+    The playlist-review screen — live, seeded with mock data. Operate the gate: clear the two exceptions, approve, and notice that publishing is still its own decision.
+  </p>
+</div>
+
+The interface earns that speed by refusing to make anyone hunt. A flag lives on the track it belongs to, not off in a separate error list — the breaching value sits right in the row, the reason is stated in plain language, and everything that passed stays visually quiet, so the two exceptions are the only things on the screen asking for attention. Most of the design work here is deciding what *not* to surface.
+
+The principle underneath: agents propose, a human disposes, and the interface's whole job is to make disposing cheap.
+
+## Making taste inspectable
+
+There's a harder version of the problem. Curation is a taste decision, and taste resists a checklist. How do you keep a human in control of something subjective without making them redo the subjective part?
+
+You make the taste legible. I decomposed the feeling I'm after — warm, late-night, unhurried — into three guardrails the system scores every track against: tempo held to a narrow late-night range, a spectral-centroid ceiling that filters out anything bright or harsh, and low valence and energy to hold the melancholic register. None of these *is* taste. Together they're a frame the reviewer can watch the system reason inside. So when a track gets flagged, the question isn't "do you like it" — it's "the system thinks this sits outside the frame *you* set; do you agree?" That's answerable in seconds, and it keeps the human the author of the taste rather than a rubber stamp on the machine's version of it.
+
+## Reversibility is a design material
+
+One smaller decision, but it matters. The two irreversible actions — publishing, and later distributing to streaming — each get their own separate, deliberate click. The weekly review approves a *private* stage; going public is a second decision made on purpose. Cheap, frequent, reversible actions should flow. The ones you can't take back should have friction designed into them. Treating reversibility as a material you can spend or withhold is, I think, most of what "designing for AI" actually is right now.
+
+## What I don't know yet
+
+This is a working draft of a working system, so, honestly: I haven't settled on how to organize the interface without first diving in with some preliminary designs. This might be just me relying on old ways of approaching a problem, but the complexity of the project warrants it. I also don't yet know how much analytics feedback should surface at the gate versus live in its own view. I'll know more after I've run a few real cycles against it.
+
+That uncertainty is the point of doing this in public. The decisions are legible while they're still live, instead of reconstructed afterward into a tidy story with the dead ends edited out.
+
+—
+
+I nearly built the screen first and wrote this second, or never. Twenty years of working with my hands on the pixels trains you to reach for them. But the pixels aren't the argument. The argument is where the gate goes and why, and how a subjective call became an inspectable one. The screen is just where that reasoning becomes visible.

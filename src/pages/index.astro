@@ -1,0 +1,46 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+---
+
+<Base title="Michael McCaffery — design write-ups">
+  <section class="mb-16">
+    <h1 class="text-3xl font-semibold tracking-tight text-zinc-50">
+      Designing humans back into automated systems.
+    </h1>
+    <p class="mt-4 max-w-xl text-zinc-400">
+      Write-ups on real design decisions — the tension, the choice, the tradeoff — with the working
+      prototypes embedded live where the argument needs them. No fabricated personas, no invented
+      metrics. The reasoning is the artifact.
+    </p>
+  </section>
+
+  <section id="writing">
+    <h2 class="text-xs font-semibold tracking-widest text-zinc-500 uppercase">Writing</h2>
+    <ul class="mt-5 space-y-6">
+      {
+        posts.map((post) => (
+          <li>
+            <a href={`/writing/${post.id}`} class="group block">
+              <h3 class="text-lg font-medium text-zinc-100 group-hover:text-white group-hover:underline">
+                {post.data.title}
+              </h3>
+              <p class="mt-1 text-sm text-zinc-400">{post.data.description}</p>
+              <p class="mt-1 text-xs text-zinc-600">
+                {post.data.pubDate.toLocaleDateString('en-US', {
+                  year: 'numeric',
+                  month: 'long',
+                  day: 'numeric',
+                })}
+              </p>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>
