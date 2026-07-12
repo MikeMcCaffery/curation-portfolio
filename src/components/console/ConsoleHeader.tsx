@@ -13,9 +13,11 @@ const phaseBadge: Record<ReviewPhase, { tone: 'quiet' | 'pass' | 'warn' | 'fail'
 export default function ConsoleHeader({ cycle, phase }: { cycle: number | null; phase: ReviewPhase }) {
   const badge = phaseBadge[phase];
   return (
-    <header className="flex items-center justify-between border-b border-zinc-800 px-5 py-4">
+    <header className="flex items-center justify-between border-b border-zinc-800 px-5 py-4 light:border-zinc-200">
       <div className="flex items-baseline gap-3">
-        <span className="text-sm font-semibold tracking-widest text-zinc-100 uppercase">Minetta FM</span>
+        <span className="text-sm font-semibold tracking-widest text-zinc-100 uppercase light:text-zinc-900">
+          Minetta FM
+        </span>
         <span className="text-xs text-zinc-500">Curation Operations Console</span>
       </div>
       <div className="flex items-center gap-3">

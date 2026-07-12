@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import ThemeToggle from '../components/ThemeToggle.astro';
 
 interface Props {
   title: string;
@@ -17,15 +18,28 @@ const { title, description = 'Design write-ups and working prototypes.' } = Astr
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
+    <script is:inline>
+      if (localStorage.getItem('theme') === 'light') {
+        document.documentElement.classList.add('light');
+      }
+    </script>
   </head>
-  <body class="min-h-screen bg-zinc-950 font-sans text-zinc-200 antialiased">
+  <body class="min-h-screen bg-zinc-950 light:bg-white font-sans text-zinc-200 light:text-zinc-900 antialiased">
     <div class="mx-auto max-w-3xl px-5 py-10 md:py-16">
-      <nav class="mb-12 flex items-baseline justify-between text-sm">
-        <a href="/" class="font-semibold tracking-tight text-zinc-100 hover:text-white">Michael McCaffery</a>
-        <a href="/#writing" class="text-zinc-400 hover:text-zinc-100">Writing</a>
+      <nav class="mb-12 flex items-center justify-between text-sm">
+        <a
+          href="/"
+          class="font-semibold tracking-tight text-zinc-100 hover:text-white light:text-zinc-900 light:hover:text-black"
+        >
+          Michael McCaffery
+        </a>
+        <div class="flex items-center gap-3">
+          <a href="/#writing" class="text-zinc-400 hover:text-zinc-100 light:hover:text-zinc-900">Writing</a>
+          <ThemeToggle />
+        </div>
       </nav>
       <slot />
-      <footer class="mt-20 border-t border-zinc-800 pt-6 text-xs text-zinc-500">
+      <footer class="mt-20 border-t border-zinc-800 light:border-zinc-200 pt-6 text-xs text-zinc-500">
         Built in public — prototypes embedded live, dead ends left in.
       </footer>
     </div>

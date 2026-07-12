@@ -68,19 +68,22 @@ export default function ConsoleReview() {
             onClick={() => resetTo(key)}
             className={`rounded-full border px-2.5 py-1 transition-colors ${
               scenario === key
-                ? 'border-zinc-500 text-zinc-200'
-                : 'border-zinc-800 text-zinc-500 hover:text-zinc-300'
+                ? 'border-zinc-500 text-zinc-200 light:border-zinc-400 light:text-zinc-800'
+                : 'border-zinc-800 text-zinc-500 hover:text-zinc-300 light:border-zinc-300 light:hover:text-zinc-700'
             }`}
           >
             {scenarios[key].label}
           </button>
         ))}
-        <button onClick={() => resetTo(scenario)} className="ml-auto text-zinc-500 hover:text-zinc-300">
+        <button
+          onClick={() => resetTo(scenario)}
+          className="ml-auto text-zinc-500 hover:text-zinc-300 light:hover:text-zinc-700"
+        >
           Reset ⟲
         </button>
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950 text-zinc-100 shadow-2xl">
+      <div className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950 text-zinc-100 shadow-2xl light:border-zinc-200 light:bg-white light:text-zinc-900 light:shadow-lg">
         <ConsoleHeader cycle={playlist?.cycle ?? null} phase={phase} />
 
         {playlist === null ? (
@@ -97,7 +100,7 @@ export default function ConsoleReview() {
 
             <div className={`grid gap-4 p-5 md:grid-cols-[minmax(0,1fr)_240px] ${closed ? 'opacity-40' : ''}`}>
               <div className="min-w-0 space-y-4">
-                <section className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-4">
+                <section className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-4 light:border-zinc-200 light:bg-zinc-50">
                   <PlaylistHeader playlist={playlist} />
                   <TrackList tracks={playlist.tracks} />
                 </section>

@@ -1,11 +1,14 @@
 import type { ReviewPhase } from './ConsoleHeader';
 
 const phaseStyles: Record<ReviewPhase, string> = {
-  'awaiting-review': 'border-amber-800/60 bg-amber-950/30 text-amber-200',
-  staged: 'border-sky-800/60 bg-sky-950/30 text-sky-200',
-  published: 'border-emerald-800/60 bg-emerald-950/30 text-emerald-200',
-  recuration: 'border-amber-800/60 bg-amber-950/30 text-amber-200',
-  rejected: 'border-rose-800/60 bg-rose-950/30 text-rose-200',
+  'awaiting-review':
+    'border-amber-800/60 bg-amber-950/30 text-amber-200 light:border-amber-300 light:bg-amber-50 light:text-amber-800',
+  staged: 'border-sky-800/60 bg-sky-950/30 text-sky-200 light:border-sky-300 light:bg-sky-50 light:text-sky-800',
+  published:
+    'border-emerald-800/60 bg-emerald-950/30 text-emerald-200 light:border-emerald-300 light:bg-emerald-50 light:text-emerald-800',
+  recuration:
+    'border-amber-800/60 bg-amber-950/30 text-amber-200 light:border-amber-300 light:bg-amber-50 light:text-amber-800',
+  rejected: 'border-rose-800/60 bg-rose-950/30 text-rose-200 light:border-rose-300 light:bg-rose-50 light:text-rose-800',
 };
 
 export default function ReviewGateBanner({

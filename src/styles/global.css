@@ -1,6 +1,36 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
+@custom-variant light (&:where(.light, .light *));
 
 html {
   color-scheme: dark;
+}
+
+html.light {
+  color-scheme: light;
+}
+
+body {
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+/* Typography plugin ships one dark palette (prose-invert); override its
+   color vars under .light rather than juggling two class sets per page. */
+.light .prose-invert {
+  --tw-prose-body: var(--color-zinc-700);
+  --tw-prose-headings: var(--color-zinc-900);
+  --tw-prose-lead: var(--color-zinc-600);
+  --tw-prose-links: var(--color-sky-600);
+  --tw-prose-bold: var(--color-zinc-900);
+  --tw-prose-counters: var(--color-zinc-500);
+  --tw-prose-bullets: var(--color-zinc-300);
+  --tw-prose-hr: var(--color-zinc-200);
+  --tw-prose-quotes: var(--color-zinc-700);
+  --tw-prose-quote-borders: var(--color-zinc-200);
+  --tw-prose-captions: var(--color-zinc-500);
+  --tw-prose-code: var(--color-zinc-900);
+  --tw-prose-pre-code: var(--color-zinc-200);
+  --tw-prose-pre-bg: var(--color-zinc-900);
+  --tw-prose-th-borders: var(--color-zinc-300);
+  --tw-prose-td-borders: var(--color-zinc-200);
 }

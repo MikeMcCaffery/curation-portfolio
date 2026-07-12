@@ -21,10 +21,16 @@ function ProposalCard({
 }) {
   return (
     <div
-      className={`flex flex-col gap-2 rounded-lg border p-3.5 ${approved ? 'border-zinc-800 bg-zinc-900/30' : 'border-amber-900/50 bg-zinc-900/60'}`}
+      className={`flex flex-col gap-2 rounded-lg border p-3.5 ${
+        approved
+          ? 'border-zinc-800 bg-zinc-900/30 light:border-zinc-200 light:bg-zinc-50'
+          : 'border-amber-900/50 bg-zinc-900/60 light:border-amber-300 light:bg-amber-50'
+      }`}
     >
       <div className="flex items-center justify-between">
-        <h3 className="text-[10px] font-semibold tracking-widest text-zinc-600 uppercase">{heading}</h3>
+        <h3 className="text-[10px] font-semibold tracking-widest text-zinc-600 uppercase light:text-zinc-400">
+          {heading}
+        </h3>
         {approved ? <Badge tone="pass">Confirmed</Badge> : <Badge tone="warn">Needs your eyes</Badge>}
       </div>
       {children}
@@ -32,7 +38,7 @@ function ProposalCard({
         <button
           onClick={onApprove}
           disabled={disabled}
-          className="self-start rounded-md border border-zinc-700 px-2.5 py-1 text-xs font-medium text-zinc-200 hover:border-zinc-500 disabled:cursor-not-allowed disabled:text-zinc-600"
+          className="self-start rounded-md border border-zinc-700 px-2.5 py-1 text-xs font-medium text-zinc-200 hover:border-zinc-500 disabled:cursor-not-allowed disabled:text-zinc-600 light:border-zinc-300 light:text-zinc-700 light:hover:border-zinc-400 light:disabled:text-zinc-400"
         >
           Looks right — confirm
         </button>
@@ -59,7 +65,7 @@ export default function ProposalCards({
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       <ProposalCard heading="Content · title" approved={titleApproved} onApprove={onApproveTitle} disabled={locked}>
-        <p className="text-sm text-zinc-200">“{proposals.title.proposed}”</p>
+        <p className="text-sm text-zinc-200 light:text-zinc-800">“{proposals.title.proposed}”</p>
         <p className="text-xs text-zinc-500">{proposals.title.rationale}</p>
       </ProposalCard>
       <ProposalCard heading="Asset · thumbnail" approved={thumbApproved} onApprove={onApproveThumb} disabled={locked}>
@@ -67,7 +73,7 @@ export default function ProposalCards({
           {proposals.thumbnail.palette.map((hex) => (
             <span
               key={hex}
-              className="size-5 rounded border border-zinc-700"
+              className="size-5 rounded border border-zinc-700 light:border-zinc-300"
               style={{ backgroundColor: hex }}
               title={hex}
             />

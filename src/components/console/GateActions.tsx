@@ -22,7 +22,7 @@ export default function GateActions({
 }) {
   if (phase === 'awaiting-review') {
     return (
-      <div className="flex flex-wrap items-center gap-3 border-t border-zinc-800 px-5 py-4">
+      <div className="flex flex-wrap items-center gap-3 border-t border-zinc-800 px-5 py-4 light:border-zinc-200">
         <Button variant="primary" onClick={onApprove} disabled={!canApprove}>
           Approve — stage privately
         </Button>
@@ -39,7 +39,7 @@ export default function GateActions({
 
   if (phase === 'staged') {
     return (
-      <div className="flex flex-wrap items-center gap-3 border-t border-zinc-800 px-5 py-4">
+      <div className="flex flex-wrap items-center gap-3 border-t border-zinc-800 px-5 py-4 light:border-zinc-200">
         <Button variant="primary" onClick={onPublish}>
           Publish
         </Button>
@@ -52,7 +52,7 @@ export default function GateActions({
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-3 border-t border-zinc-800 px-5 py-4">
+    <div className="flex flex-wrap items-center gap-3 border-t border-zinc-800 px-5 py-4 light:border-zinc-200">
       <Button variant="ghost" onClick={onReset}>
         Reset demo ⟲
       </Button>
